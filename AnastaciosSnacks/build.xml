@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="AnastociosSnacks" default="default" basedir=".">
+    <description>Builds, tests, and runs the project AnastociosSnacks.</description>
+    
+    <!-- Importa el archivo de implementación de NetBeans -->
+    <import file="nbproject/build-impl.xml"/>
+
+    
+
+
+    <!-- Crear las carpetas necesarias para la compilación -->
+    <target name="init">
+        <mkdir dir="build/classes"/>
+        <mkdir dir="build/jar"/>
+        <mkdir dir="build/resources"/> <!-- Crear la carpeta para los recursos -->
+    </target>
+
+    <!-- Copiar los recursos (como imágenes y archivos adicionales) -->
+    <target name="copy-resources" depends="init">
+        <copy todir="build/resources">
+            <fileset dir="src/Image">
+                <include name="LogotipoAnakinSnacks.jpg"/> <!-- Copiar todo lo que esté en la carpeta Image -->
+            </fileset>
+        </copy>
+    </target>
+
+    <!-- Definir el target de compilación -->
+    <target name="compile" depends="copy-resources">
+        <!-- Comandos para compilar los archivos Java -->
+        <javac srcdir="src" destdir="build/classes" classpathref="classpath" includeantruntime="false"/>
+    </target>
+    
+    <!-- Sección para establecer las dependencias y el classpath -->
+    <path id="classpath">
+        <fileset dir="lib">
+            <include name="commons-logging-1.2.jar"/>
+            <include name="pdfbox-2.0.32.jar"/>
+            <include name="fontbox-2.0.27.jar"/>
+            <include name="itextpdf-5.5.13.4.jar"/>
+            <include name="jakarta.activation-2.0.1.jar"/>
+            <include name="jakarta.mail-2.0.1.jar"/>
+            <include name="jbcrypt-0.4.jar"/>
+            <include name="jcalendar-1.4.jar"/>
+            <include name="jfreechart-1.5.5.jar"/>
+	    <include name="AbsoluteLayout.jar"/>
+        </fileset>
+    </path>
+
+    <!-- Definir el target para empaquetar el JAR -->
+    <target name="jar" depends="compile">
+        <!-- Empaquetar el JAR con los recursos -->
+        <jar destfile="build/jar/AnastociosSnacks.jar" basedir="build/classes">
+            <fileset dir="build/resources"/> <!-- Incluir los recursos en el JAR -->
+            <manifest>
+                <attribute name="Main-Class" value="View.MainAnastaciosSnacks"/> <!-- Especifica la clase principal -->
+            </manifest>
+        </jar>
+    </target>
+
+    <!-- Definir el target para ejecutar el proyecto -->
+    <target name="run" depends="jar">
+        <java classname="View.MainAnastaciosSnacks">
+            <classpath>
+                <path path="build/classes"/>
+                <fileset dir="lib">
+                    <include name="*.jar"/>
+                </fileset>
+            </classpath>
+            <arg value="C:\\path\\to\\your\\ticket.pdf"/>
+        </java>
+    </target>
+
+    <!-- Definir el target de limpieza -->
+    <target name="clean">
+        <delete dir="build"/>
+    </target>
+    
+    <!-- El target default es el que se ejecuta si no se especifica ninguno -->
+    <target name="default" depends="clean, compile, jar"/>
+</project>
